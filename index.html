@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가계부</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>💰 가계부</h1>
+
+        <!-- 입력 영역 -->
+        <section class="input-area">
+
+            <div class="input-group">
+                <label for="date">날짜</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="input-group">
+                <label for="type">구분</label>
+                <select id="type">
+                    <option value="income">수입</option>
+                    <option value="expense">지출</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="category">카테고리</label>
+                <select id="category">
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="content">내용</label>
+                <input type="text" id="content" placeholder="내용을 입력하세요">
+            </div>
+
+            <div class="input-group">
+                <label for="amount">금액</label>
+                <input type="number" id="amount" placeholder="금액을 입력하세요">
+            </div>
+
+            <button id="addButton">추가</button>
+
+        </section>
+
+
+        <!-- 요약 영역 -->
+        <section class="summary-area">
+
+            <div class="summary-item">
+                <span>총수입</span>
+                <strong id="totalIncome">0원</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>총지출</span>
+                <strong id="totalExpense">0원</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>잔액</span>
+                <strong id="balance">0원</strong>
+            </div>
+
+        </section>
+
+
+        <!-- 경고 메시지 -->
+        <div id="warningMessage" class="warning-message">
+            지출이 수입보다 많아요
+        </div>
+
+
+        <!-- 내역 목록 영역 -->
+        <section class="list-area">
+
+            <h2>내역 목록</h2>
+
+            <div id="transactionList">
+            </div>
+
+            <!-- 전체 삭제 버튼 -->
+            <button id="deleteAllButton" class="delete-all-button">
+                전체 삭제
+            </button>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
