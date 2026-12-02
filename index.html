@@ -3,97 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>돈톡</title>
-
+    <title>가계부</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <!-- 로그인 / 회원가입 화면 -->
+    <div id="authScreen" class="auth-screen">
 
-        <h1>돈톡</h1>
+        <div class="auth-card">
+            <h1>가계부</h1>
+            <p class="auth-subtitle">로그인해서 가계부를 시작해보세요.</p>
 
-        <!-- 입력 영역 -->
-        <section class="input-area">
+            <input
+                type="email"
+                id="emailInput"
+                placeholder="이메일"
+            >
 
-            <div class="input-group">
-                <label for="date">날짜</label>
-                <input type="date" id="date">
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="비밀번호"
+            >
+
+            <div class="auth-buttons">
+                <button id="signupButton" class="signup-button">
+                    회원가입
+                </button>
+
+                <button id="loginButton" class="login-button">
+                    로그인
+                </button>
             </div>
 
-            <div class="input-group">
-                <label for="type">구분</label>
-                <select id="type">
-                    <option value="income">수입</option>
-                    <option value="expense">지출</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label for="category">카테고리</label>
-                <select id="category">
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label for="content">내용</label>
-                <input type="text" id="content" placeholder="내용을 입력하세요">
-            </div>
-
-            <div class="input-group">
-                <label for="amount">금액</label>
-                <input type="number" id="amount" placeholder="금액을 입력하세요">
-            </div>
-
-            <button id="addButton">추가</button>
-
-        </section>
-
-
-        <!-- 요약 영역 -->
-        <section class="summary-area">
-
-            <div class="summary-item">
-                <span>총수입</span>
-                <strong id="totalIncome">0원</strong>
-            </div>
-
-            <div class="summary-item">
-                <span>총지출</span>
-                <strong id="totalExpense">0원</strong>
-            </div>
-
-            <div class="summary-item">
-                <span>잔액</span>
-                <strong id="balance">0원</strong>
-            </div>
-
-        </section>
-
-
-        <!-- 경고 메시지 -->
-        <div id="warningMessage" class="warning-message">
-            지출이 수입보다 많아요
+            <p id="authMessage" class="auth-message"></p>
         </div>
-
-
-        <!-- 내역 목록 영역 -->
-        <section class="list-area">
-
-            <h2>내역 목록</h2>
-
-            <div id="transactionList">
-            </div>
-
-            <!-- 전체 삭제 버튼 -->
-            <button id="deleteAllButton" class="delete-all-button">
-                전체 삭제
-            </button>
-
-        </section>
 
     </div>
 
+
+    <!-- 가계부 화면 -->
+    <div id="appScreen" class="app-screen">
+
+        <div class="container">
+
+            <!-- 상단 -->
+            <div class="header-area">
+                <div>
+                    <h1>나의 가계부</h1>
+                    <p id="userEmail"></p>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    로그아웃
+                </button>
+            </div>
+
+
+            <!-- 입력 영역 -->
+            <div class="input-area">
+
+                <h2>내역 입력</h2>
+
+                <div class="input-row">
+
+                    <!-- 날짜 -->
+                    <div class="input-group">
+                        <label for="date">날짜</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <!-- 수입 / 지출 -->
+                    <div class="input-group">
+                        <label for="type">구분</label>
+                        <select id="type">
+                            <option value="지출">지출</option>
+                            <option value="수입">수입</option>
+                        </select>
+                    </div>
+
+                    <!-- 카테고리 -->
+                    <div class="input-group">
+                        <label for="category">카테고리</label>
+                        <select id="category">
+                        </select>
+                    </div>
+
+                    <!-- 내용 -->
+                    <div class="input-group">
+                        <label for="content">내용</label>
+                        <input
+                            type="text"
+                            id="content"
+                            placeholder="예: 점심 식사"
+                        >
+                    </div>
+
+                    <!-- 금액 -->
+                    <div class="input-group">
+                        <label for="amount">금액</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="예: 10000"
+                        >
+                    </div>
+
+                </div>
+
+                <button id="addButton" class="add-button">
+                    추가
+                </button>
+
+            </div>
+
+
+            <!-- 요약 영역 -->
+            <div class="summary-area">
+
+                <div class="summary-card">
+                    <span>총수입</span>
+                    <strong id="totalIncome">0원</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>총지출</span>
+                    <strong id="totalExpense">0원</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>잔액</span>
+                    <strong id="balance">0원</strong>
+                </div>
+
+            </div>
+
+
+            <!-- 지출 경고 -->
+            <p id="warningMessage" class="warning-message">
+                지출이 수입보다 많아요
+            </p>
+
+
+            <!-- 목록 영역 -->
+            <div class="list-area">
+
+                <div class="list-header">
+                    <h2>내역</h2>
+
+                    <button id="deleteAllButton" class="delete-all-button">
+                        전체 삭제
+                    </button>
+                </div>
+
+                <div id="emptyMessage" class="empty-message">
+                    아직 내역이 없어요
+                </div>
+
+                <table id="transactionTable">
+                    <thead>
+                        <tr>
+                            <th>날짜</th>
+                            <th>구분</th>
+                            <th>카테고리</th>
+                            <th>내용</th>
+                            <th>금액</th>
+                            <th>삭제</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Supabase JavaScript 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 내가 작성한 JavaScript -->
     <script src="script.js"></script>
 
 </body>
